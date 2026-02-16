@@ -1,0 +1,274 @@
+---
+const profiles = {
+  lilly: {
+    name: 'Lilly',
+    title: 'Game Dev · Fullstack Developer · Cheat Coding Enthusiast',
+    intro:
+      'I build playful experiences, craft fullstack apps, and love learning all kinds of cheat coding tricks and workflows.',
+    tabs: [
+      {
+        id: 'focus',
+        label: 'Focus',
+        content:
+          'Game systems, multiplayer ideas, and rapid prototyping. I enjoy blending mechanics with clean UX so ideas feel fun quickly.'
+      },
+      {
+        id: 'stack',
+        label: 'Stack',
+        content:
+          'Frontend: Astro, React, CSS magic. Backend: Node, APIs, and databases. I like shipping complete projects end-to-end.'
+      },
+      {
+        id: 'vibe',
+        label: 'Vibe',
+        content:
+          'Light pink + baby blue energy, cozy but creative. Soft visuals, strong builds, and playful interfaces.'
+      }
+    ]
+  },
+  aamin: {
+    name: 'Aamin',
+    title: 'Aspiring Footballer · Fortnite Lover · Future Pro Mindset',
+    intro:
+      'Not professional yet, but training to become one. I stay consistent, love football, and recharge with Fortnite.',
+    tabs: [
+      {
+        id: 'football',
+        label: 'Football',
+        content:
+          'Daily practice, match analysis, fitness growth, and disciplined routines to level up toward professional football.'
+      },
+      {
+        id: 'fortnite',
+        label: 'Fortnite',
+        content:
+          'Fast reactions, team strategy, and fun sessions. Fortnite keeps my competitive edge sharp and mindset focused.'
+      },
+      {
+        id: 'mindset',
+        label: 'Mindset',
+        content:
+          'Cyberpunk dark-blue and purple vibes: focused, intense, and future-driven. Always improving, never settling.'
+      }
+    ]
+  }
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lilly x Aamin Portfolio</title>
+    <style>
+      :root {
+        --bg: #0a0e1f;
+        --text: #f7f7ff;
+        --muted: #c9d0ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top, #1a123d 0%, #090d1a 50%, #070912 100%);
+        display: grid;
+        place-items: center;
+        padding: 2rem 1rem;
+      }
+
+      .app {
+        width: min(960px, 100%);
+        background: rgba(11, 15, 36, 0.78);
+        border: 1px solid rgba(183, 195, 255, 0.18);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+
+      .top-tabs {
+        display: flex;
+        gap: 0.5rem;
+        padding: 1rem;
+        background: rgba(5, 9, 24, 0.75);
+        border-bottom: 1px solid rgba(180, 196, 255, 0.16);
+      }
+
+      .top-tab {
+        border: none;
+        border-radius: 999px;
+        padding: 0.75rem 1.25rem;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+        opacity: 0.8;
+      }
+
+      .top-tab:hover {
+        transform: translateY(-1px);
+        opacity: 1;
+      }
+
+      .top-tab.active {
+        opacity: 1;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .top-tab[data-profile='lilly'] {
+        background: linear-gradient(135deg, #ffcae9, #a8dcff);
+        color: #32243a;
+      }
+
+      .top-tab[data-profile='aamin'] {
+        background: linear-gradient(135deg, #6328ff, #0f4d9f);
+      }
+
+      .panel {
+        display: none;
+        padding: 2rem;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
+      .panel.lilly {
+        background: linear-gradient(135deg, rgba(255, 208, 235, 0.15), rgba(167, 220, 255, 0.14));
+      }
+
+      .panel.aamin {
+        background: linear-gradient(145deg, rgba(94, 54, 224, 0.22), rgba(10, 40, 92, 0.26));
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      }
+
+      .title {
+        margin: 0.5rem 0 1rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .intro {
+        margin: 0 0 1.5rem;
+        max-width: 70ch;
+        line-height: 1.6;
+      }
+
+      .mini-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+      }
+
+      .mini-tab {
+        border: 1px solid rgba(233, 237, 255, 0.35);
+        background: rgba(8, 13, 33, 0.65);
+        color: #eef1ff;
+        border-radius: 10px;
+        padding: 0.55rem 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mini-tab.active {
+        border-color: rgba(255, 255, 255, 0.7);
+      }
+
+      .mini-content {
+        background: rgba(7, 10, 24, 0.58);
+        border: 1px solid rgba(227, 235, 255, 0.2);
+        border-radius: 14px;
+        padding: 1rem;
+        line-height: 1.65;
+        min-height: 90px;
+      }
+
+      @media (max-width: 640px) {
+        .panel {
+          padding: 1.25rem;
+        }
+
+        .top-tabs {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <nav class="top-tabs" aria-label="Main profile tabs">
+        {Object.entries(profiles).map(([key, profile], index) => (
+          <button class={`top-tab ${index === 0 ? 'active' : ''}`} data-profile={key} type="button">
+            {profile.name}
+          </button>
+        ))}
+      </nav>
+
+      {Object.entries(profiles).map(([key, profile], index) => (
+        <section class={`panel ${key} ${index === 0 ? 'active' : ''}`} data-panel={key}>
+          <h1>{profile.name}</h1>
+          <p class="title">{profile.title}</p>
+          <p class="intro">{profile.intro}</p>
+
+          <div class="mini-tabs" role="tablist" aria-label={`${profile.name} mini tabs`}>
+            {profile.tabs.map((tab, tabIndex) => (
+              <button
+                class={`mini-tab ${tabIndex === 0 ? 'active' : ''}`}
+                data-mini-tab={tab.id}
+                data-profile={key}
+                type="button"
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="mini-content" data-mini-content={key}>{profile.tabs[0].content}</div>
+        </section>
+      ))}
+    </main>
+
+    <script type="application/json" id="profile-data">{JSON.stringify(profiles)}</script>
+    <script>
+      const data = JSON.parse(document.getElementById('profile-data').textContent || '{}');
+      const topTabs = document.querySelectorAll('.top-tab');
+      const panels = document.querySelectorAll('.panel');
+
+      topTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const selected = tab.dataset.profile;
+
+          topTabs.forEach((btn) => btn.classList.toggle('active', btn === tab));
+          panels.forEach((panel) => panel.classList.toggle('active', panel.dataset.panel === selected));
+        });
+      });
+
+      document.querySelectorAll('.mini-tab').forEach((miniTab) => {
+        miniTab.addEventListener('click', () => {
+          const profileKey = miniTab.dataset.profile;
+          const tabId = miniTab.dataset.miniTab;
+          const contentEl = document.querySelector(`[data-mini-content='${profileKey}']`);
+
+          const tabData = data[profileKey]?.tabs?.find((item) => item.id === tabId);
+          if (!contentEl || !tabData) return;
+
+          document
+            .querySelectorAll(`.mini-tab[data-profile='${profileKey}']`)
+            .forEach((btn) => btn.classList.toggle('active', btn === miniTab));
+
+          contentEl.textContent = tabData.content;
+        });
+      });
+    </script>
+  </body>
+</html>
